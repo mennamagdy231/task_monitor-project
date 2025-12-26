@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "project": "Task Monitor",
+    "version": "1.0",
+    "collection_timestamp": "2025-12-20T14:25:02+02:00",
+    "collection_time_human": "2025-12-20 14:25:02"
+  },
+  "status": {
+    "system_collection": "success",
+    "hardware_collection": "failed",
+    "alerts_found": "no"
+  },
+  "system": {
+  "timestamp": "2025-12-20T14:25:01+02:00",
+  "collection_time": "2025-12-20 14:25:01",
+  "cpu": {
+    "usage_percent": 0.0
+  },
+  "memory": {
+    "total_kb": 7803564,
+    "used_kb": 1390596,
+    "available_kb": 6412968,
+    "usage_percent": 17.82,
+    "total_gb": "7.44",
+    "used_gb": "1.32"
+  },
+  "disk": {
+    "total_kb": 1055762868,
+    "used_kb": 2323896,
+    "usage_percent": 1,
+    "total_gb": "1006.85",
+    "used_gb": "2.21"
+  },
+  "system": {
+    "load_average": "0.10, 0.03, 0.01",
+    "uptime_seconds": 199903.87,
+    "uptime_formatted": "2 days, 7 hours, 31 minutes",
+    "process_count": 39
+  },
+  "network": {
+    "interface": "eth0",
+    "rx_bytes": 51215,
+    "tx_bytes": 10632,
+    "rx_mb": ".04",
+    "tx_mb": ".01"
+  }
+},
+  "hardware": {
+  "status": "disconnected",
+  "message": "Libre Hardware Monitor not connected",
+  "timestamp": "2025-12-20T14:25:02+02:00",
+  "components": [
+    {
+      "type": "CPU",
+      "sensors": [
+        {"name": "CPU Usage", "value": 35.5, "unit": "%"},
+        {"name": "CPU Temperature", "value": 65.0, "unit": "°C"},
+        {"name": "CPU Power", "value": 45.2, "unit": "W"}
+      ]
+    },
+    {
+      "type": "GPU",
+      "sensors": [
+        {"name": "GPU Usage", "value": 25.0, "unit": "%"},
+        {"name": "GPU Temperature", "value": 55.0, "unit": "°C"},
+        {"name": "GPU Memory", "value": 3.2, "unit": "GB"}
+      ]
+    },
+    {
+      "type": "Memory",
+      "sensors": [
+        {"name": "Memory Used", "value": 8.5, "unit": "GB"},
+        {"name": "Memory Available", "value": 7.5, "unit": "GB"}
+      ]
+    }
+  ]
+},
+  "alerts": []
+}

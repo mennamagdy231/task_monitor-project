@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Monitor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tachometer-alt"></i> Task Monitor Dashboard</h1>
+            <div class="status-bar">
+                <span id="last-update">Last update: --</span>
+                <span id="connection-status" class="status-ok">Connected</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="metrics-grid">
+                <div class="metric-card cpu">
+                    <div class="metric-header">
+                        <i class="fas fa-microchip"></i>
+                        <h3>CPU Usage</h3>
+                    </div>
+                    <div class="metric-value" id="cpu-value">--%</div>
+                    <canvas id="cpu-chart" height="100"></canvas>
+                </div>
+
+                <div class="metric-card memory">
+                    <div class="metric-header">
+                        <i class="fas fa-memory"></i>
+                        <h3>Memory Usage</h3>
+                    </div>
+                    <div class="metric-value" id="memory-value">--%</div>
+                    <div class="metric-details">
+                        <span><span id="mem-used">--</span> GB / <span id="mem-total">--</span> GB</span>
+                    </div>
+                    <canvas id="memory-chart" height="100"></canvas>
+                </div>
+
+                <div class="metric-card disk">
+                    <div class="metric-header">
+                        <i class="fas fa-hdd"></i>
+                        <h3>Disk Usage</h3>
+                    </div>
+                    <div class="metric-value" id="disk-value">--%</div>
+                    <canvas id="disk-chart" height="100"></canvas>
+                </div>
+
+                <div class="metric-card load">
+                    <div class="metric-header">
+                        <i class="fas fa-server"></i>
+                        <h3>System Load</h3>
+                    </div>
+                    <div class="metric-value" id="load-value">--</div>
+                    <div class="metric-details">
+                        <span>1min, 5min, 15min</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alerts-section">
+                <h2><i class="fas fa-bell"></i> Alerts</h2>
+                <div id="alerts-container" class="alerts-container">
+                    <div class="no-alerts">No alerts at this time</div>
+                </div>
+            </div>
+
+            <div class="hardware-section">
+                <h2><i class="fas fa-thermometer-half"></i> Hardware Sensors</h2>
+                <div id="hardware-container" class="hardware-container">
+                    <div class="loading">Loading hardware data...</div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Task Monitor Project • WSL + Libre Hardware Monitor • Updates every 60 seconds</p>
+            <p id="update-time">Waiting for data...</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

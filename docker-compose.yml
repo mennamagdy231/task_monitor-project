@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  influxdb:
+    image: influxdb:1.8
+    ports:
+      - "8086:8086"
+    volumes:
+      - influxdb-data:/var/lib/influxdb
+    environment:
+      INFLUXDB_DB: task_monitor
+
+  collector:
+    build:
+      context: .
+      dockerfile: docker/collector/Dockerfile
+    environment:
+      INFLUX_HOST: influxdb
+      INFLUX_PORT: 8086
+    volumes:
+      - ./scripts:/scripts
+      - ./web-dashboard:/web-dashboard
+      - ./history:/history
+      - ./reports:/reports
+    depends_on:
+      - influxdb
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard/Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web-dashboard:/usr/share/nginx/html
+    depends_on:
+      - collector
+
+volumes:
+  influxdb-data:
